@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio Didática | Matheus Pantoja Viana</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;600&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Config for Custom Colors -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'],
+                        heading: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        dark: {
+                            900: '#0F172A',
+                            800: '#1E293B',
+                            700: '#334155',
+                        },
+                        neon: {
+                            blue: '#3B82F6',
+                            purple: '#8B5CF6',
+                            cyan: '#06B6D4',
+                        }
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            background-color: #0F172A;
+            color: #E2E8F0;
+            overflow-x: hidden;
+        }
+
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .glass-card {
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.6) 0%, rgba(15, 23, 42, 0.8) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(59, 130, 246, 0.4);
+            box-shadow: 0 10px 30px -10px rgba(59, 130, 246, 0.3);
+        }
+
+        .text-gradient {
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-image: linear-gradient(to right, #3B82F6, #8B5CF6, #06B6D4);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .timeline-line::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 20px;
+            width: 2px;
+            background: linear-gradient(to bottom, #3B82F6, #8B5CF6, #06B6D4, transparent);
+            z-index: 0;
+        }
+
+        @media (min-width: 768px) {
+            .timeline-line::before {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+
+            .glass-card {
+                position: relative;
+                z-index: 1;
+            }
+
+            .timeline-line>div:nth-child(odd) .glass-card {
+                margin-right: 115px;
+            }
+
+            .timeline-line>div:nth-child(even) .glass-card {
+                margin-left: 115px;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0F172A;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3B82F6;
+        }
+
+        .bg-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .blob-1 {
+            position: absolute;
+            top: -10%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: rgba(59, 130, 246, 0.15);
+            border-radius: 50%;
+            filter: blur(80px);
+        }
+
+        .blob-2 {
+            position: absolute;
+            bottom: -20%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: rgba(139, 92, 246, 0.15);
+            border-radius: 50%;
+            filter: blur(80px);
+            animation-delay: 2s;
+        }
+
+        .blob-3 {
+            position: absolute;
+            top: 40%;
+            left: 40%;
+            width: 400px;
+            height: 400px;
+            background: rgba(6, 182, 212, 0.1);
+            border-radius: 50%;
+            filter: blur(80px);
+            animation-delay: 4s;
+        }
+    </style>
+</head>
+
+<body class="antialiased selection:bg-neon-blue selection:text-white">
+
+    <!-- Background Animation -->
+    <div class="bg-shapes">
+        <div class="blob-1 animate-blob"></div>
+        <div class="blob-2 animate-blob"></div>
+        <div class="blob-3 animate-blob"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 glass-panel py-4 px-6 md:px-12 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="#hero" class="text-xl font-heading font-bold flex items-center gap-2">
+                <i data-lucide="code-2" class="text-neon-cyan"></i>
+                <span>Didática<span class="text-neon-blue">.dev</span></span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex gap-6 text-sm font-medium">
+                <a href="#sobre" class="hover:text-neon-blue transition">Apresentação</a>
+                <a href="#jornada" class="hover:text-neon-purple transition">Jornada Reflexiva</a>
+                <a href="#conceitos" class="hover:text-neon-cyan transition">Conceitos</a>
+                <a href="#computacao" class="hover:text-neon-blue transition">Licenciatura</a>
+                <a href="#galeria" class="hover:text-neon-purple transition">Galeria</a>
+                <a href="#autoavaliacao" class="hover:text-neon-cyan transition">Autoavaliação</a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button class="md:hidden text-gray-300 hover:text-white" id="mobile-menu-btn">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="fixed inset-0 bg-dark-900/95 backdrop-blur-md z-40 hidden flex-col items-center justify-center gap-8 text-xl font-heading"
+        id="mobile-menu">
+        <a href="#sobre" class="mobile-link hover:text-neon-blue">Apresentação</a>
+        <a href="#jornada" class="mobile-link hover:text-neon-purple">Jornada Reflexiva</a>
+        <a href="#conceitos" class="mobile-link hover:text-neon-cyan">Conceitos</a>
+        <a href="#computacao" class="mobile-link hover:text-neon-blue">Licenciatura</a>
+        <a href="#galeria" class="mobile-link hover:text-neon-purple">Galeria</a>
+        <a href="#autoavaliacao" class="mobile-link hover:text-neon-cyan">Autoavaliação</a>
+        <button class="absolute top-6 right-6 text-gray-400" id="close-menu-btn">
+            <i data-lucide="x" class="w-8 h-8"></i>
+        </button>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="hero" class="min-h-screen flex items-center justify-center pt-20 px-6">
+        <div class="max-w-4xl mx-auto text-center reveal">
+            <div
+                class="inline-block mb-4 px-4 py-1 rounded-full border border-neon-cyan/30 bg-neon-cyan/10 text-neon-cyan font-mono text-xs md:text-sm">
+                &gt; const portfolio = new Docencia();
+            </div>
+            <h1 class="text-5xl md:text-7xl font-heading font-extrabold mb-6 leading-tight">
+                Portfólio de <br />
+                <span class="text-gradient">Didática e Práxis</span>
+            </h1>
+            <p class="text-lg md:text-xl text-gray-400 mb-10 max-w-2xl mx-auto font-light">
+                Reflexões sobre a metamorfose da identidade docente, unindo códigos, algoritmos e a sensibilidade humana
+                na Licenciatura em Computação.
+            </p>
+
+            <div
+                class="flex flex-col md:flex-row justify-center gap-4 text-sm font-mono text-gray-300 glass-card p-4 rounded-xl max-w-fit mx-auto">
+                <div class="flex items-center gap-2 px-3"><i data-lucide="user" class="text-neon-blue"></i> Matheus
+                    Pantoja Viana</div>
+                <div class="hidden md:block w-px bg-gray-700"></div>
+                <div class="flex items-center gap-2 px-3"><i data-lucide="graduation-cap" class="text-neon-purple"></i>
+                    Licenciatura em Computação</div>
+                <div class="hidden md:block w-px bg-gray-700"></div>
+                <div class="flex items-center gap-2 px-3"><i data-lucide="map-pin" class="text-neon-cyan"></i> UEA / EST
+                    - 2026</div>
+            </div>
+
+            <div class="mt-16 animate-bounce">
+                <a href="#sobre" class="text-gray-500 hover:text-white transition">
+                    <i data-lucide="chevron-down" class="w-8 h-8 mx-auto"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre Mim (Apresentação) -->
+    <section id="sobre" class="py-20 px-6 border-t border-white/5">
+        <div class="max-w-5xl mx-auto">
+            <div class="flex flex-col md:flex-row items-center gap-12 reveal">
+                <div class="w-full md:w-1/3 relative group">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-tr from-neon-blue to-neon-purple rounded-2xl blur opacity-30 group-hover:opacity-50 transition duration-500">
+                    </div>
+                    <img src="foto perfil.jpeg" alt="Matheus Pantoja Viana"
+                        class="relative rounded-2xl w-full object-cover border border-white/10 shadow-2xl z-10"
+                        onerror="this.src='https://via.placeholder.com/400x500?text=Matheus+Pantoja'">
+                </div>
+                <div class="w-full md:w-2/3">
+                    <h2 class="text-3xl md:text-4xl font-heading font-bold mb-6 flex items-center gap-3">
+                        <i data-lucide="terminal" class="text-neon-blue"></i>
+                        Quem é o Matheus?
+                    </h2>
+                    <div class="space-y-4 text-gray-300 leading-relaxed text-lg">
+                        <p>
+                            Sou Técnico em Informática formado pelo IFAM e, atualmente, curso Licenciatura em Computação
+                            pela Universidade do Estado do Amazonas (UEA). Minha relação com a tecnologia sempre foi
+                            pautada pelo fascínio de entender as engrenagens por trás das telas.
+                        </p>
+                        <p>
+                            Durante o ensino técnico, minha preocupação central era fazer um código compilar sem
+                            <em>bugs</em>. No entanto, ingressar na Licenciatura impôs um choque salutar à minha
+                            trajetória: a disciplina de Didática I me colocou diante de um sistema muito mais complexo e
+                            imprevisível do que qualquer software — <span class="text-neon-cyan font-medium">a sala de
+                                aula e o ser humano.</span>
+                        </p>
+                        <div class="glass-card p-5 mt-6 rounded-xl border-l-4 border-l-neon-purple">
+                            <h3 class="text-white font-semibold mb-2 font-heading">Transição Epistemológica</h3>
+                            <p class="text-sm text-gray-400">
+                                Este portfólio documenta minha evolução: deixa de ser um mero repositório de resumos
+                                mecânicos (herança do meu pensamento puramente algorítmico) para se constituir como um
+                                documento reflexivo, crítico sobre a docência e o ensino de algoritmos na
+                                Amazônia.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Jornada Reflexiva (Timeline Reestruturada com Todas as 8 Aulas) -->
+    <section id="jornada" class="py-20 px-6 relative">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-5xl font-heading font-bold mb-4">Minha Jornada Reflexiva</h2>
+                <p class="text-gray-400 font-mono text-sm">Da linha de código à Práxis Pedagógica</p>
+            </div>
+
+            <div class="relative timeline-line">
+
+                <!-- Event 1: Aula 1 & 2 -->
+                <div
+                    class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group mb-12 reveal">
+                    <div class="hidden md:block w-5/12"></div>
+                    <div
+                        class="absolute left-[20px] md:left-1/2 transform -translate-x-1/2 w-8 h-8 rounded-full bg-dark-900 border-4 border-neon-blue z-10 flex items-center justify-center shadow-[0_0_15px_rgba(59,130,246,0.6)]">
+                        <i data-lucide="book-open" class="w-3 h-3 text-neon-blue"></i>
+                    </div>
+                    <div class="w-full ml-12 md:ml-0 md:w-5/12 glass-card p-6 rounded-xl relative cursor-pointer hover:scale-[1.02] transition-transform"
+                        onclick="toggleDetails('detalhe1')">
+                        <span class="text-xs font-mono text-neon-blue bg-neon-blue/10 px-2 py-1 rounded">Aulas 1 e 2
+                            (27/02 e 13/03)</span>
+                        <h3 class="text-xl font-bold mt-2 mb-2 text-white">Introdução, Contrato e Portfólio</h3>
+                        <p class="text-sm text-gray-400">Transição da avaliação tradicional somativa para a avaliação
+                            processual formativa diagnóstica.</p>
+
+                        <div id="detalhe1"
+                            class="hidden mt-4 pt-4 border-t border-white/10 text-sm text-gray-300 space-y-3">
+                            <p><strong>Destaques das Aulas:</strong> Apresentação do plano de ensino e dinâmicas de
+                                autoapresentação da turma conectando trajetórias profissionais. Discussão sobre
+                                dimensões avaliativas (diagnóstica e formativa).</p>
+                            <p><strong>O Portfólio:</strong> Compreendido como ferramenta processual ideal para
+                                documentar e dar visibilidade à evolução do conhecimento (reunindo fotos, reflexões e
+                                códigos), distanciando-se de um mero depósito mecânico de tarefas.</p>
+                        </div>
+                        <div class="mt-3 text-neon-cyan text-xs flex items-center gap-1"><i
+                                data-lucide="mouse-pointer-click" class="w-3 h-3"></i> Clique para expandir</div>
+                    </div>
+                </div>
+
+                <!-- Event 2: Aula 3 -->
+                <div
+                    class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group mb-12 reveal">
+                    <div class="hidden md:block w-5/12"></div>
+                    <div
+                        class="absolute left-[20px] md:left-1/2 transform -translate-x-1/2 w-8 h-8 rounded-full bg-dark-900 border-4 border-neon-purple z-10 flex items-center justify-center shadow-[0_0_15px_rgba(139,92,246,0.6)]">
+                        <i data-lucide="git-branch" class="w-3 h-3 text-neon-purple"></i>
+                    </div>
+                    <div class="w-full ml-12 md:ml-0 md:w-5/12 glass-card p-6 rounded-xl relative cursor-pointer hover:scale-[1.02] transition-transform"
+                        onclick="toggleDetails('detalhe2')">
+                        <span class="text-xs font-mono text-neon-purple bg-neon-purple/10 px-2 py-1 rounded">Aula 3
+                            (20/03)</span>
+                        <h3 class="text-xl font-bold mt-2 mb-2 text-white">Epistemologia, História e Diferenças
+                            Conceituais</h3>
+                        <p class="text-sm text-gray-400">Esferas da educação, o legado universal de Comenius e os
+                            tensionamentos teóricos da didática.</p>
+
+                        <div id="detalhe2"
+                            class="hidden mt-4 pt-4 border-t border-white/10 text-sm text-gray-300 space-y-3">
+                            <p><strong>Diferenciação Crítica:</strong> <em>Técnica</em> (instrumento operacional),
+                                <em>Metodologia</em> (caminho estruturado) e <em>Estratégia</em> (articulação
+                                intencional política-pedagógica).
+                            </p>
+                            <p><strong>Comenius:</strong> A *Pansofia* ("ensinar tudo a todos") como motor de reforma
+                                social universal e diálogo com o mundo sensível.</p>
+                            <p><strong>Confrontos Teóricos pautados em Seminários:</strong>
+                                <br>• <em>Libâneo × Davydov:</em> O primeiro foca na Pedagogia Crítico-Social sob uma
+                                ótica sociopolítica; o segundo foca no Ensino Desenvolvimental sob uma perspectiva
+                                psicopedagógica e epistemológica soviética.
+                                <br>• <em>Candau × Herbart:</em> O sujeito ativo da interculturalidade contra o receptor
+                                passivo da pedagogia científica tradicional rigorosa.
+                            </p>
+                            <p><strong>Contexto Amazônico:</strong> A Didática Intercultural ilustrada por grafismos,
+                                física/matemática de cestarias indígenas e o Net-ativismo como resistência cultural
+                                digital.</p>
+                        </div>
+                        <div class="mt-3 text-neon-cyan text-xs flex items-center gap-1"><i
+                                data-lucide="mouse-pointer-click" class="w-3 h-3"></i> Clique para expandir</div>
+                    </div>
+                </div>
+
+                <!-- Event 3: Aula 4 -->
+                <div
+                    class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group mb-12 reveal">
+                    <div class="hidden md:block w-5/12"></div>
+                    <div
+                        class="absolute left-[20px] md:left-1/2 transform -translate-x-1/2 w-8 h-8 rounded-full bg-dark-900 border-4 border-neon-cyan z-10 flex items-center justify-center shadow-[0_0_15px_rgba(6,182,212,0.6)]">
+                        <i data-lucide="cpu" class="w-3 h-3 text-neon-cyan"></i>
+                    </div>
+                    <div class="w-full ml-12 md:ml-0 md:w-5/12 glass-card p-6 rounded-xl relative cursor-pointer hover:scale-[1.02] transition-transform"
+                        onclick="toggleDetails('detalhe3')">
+                        <span class="text-xs font-mono text-neon-cyan bg-neon-cyan/10 px-2 py-1 rounded">Aula 4
+                            (22/04)</span>
+                        <h3 class="text-xl font-bold mt-2 mb-2 text-white">Modelos Pedagógicos em Prática</h3>
+                        <p class="text-sm text-gray-400">Oficina prática vivenciando na pele as tendências e correntes
+                            pedagógicas com metodologias active.</p>
+
+                        <div id="detalhe3"
+                            class="hidden mt-4 pt-4 border-t border-white/10 text-sm text-gray-300 space-y-3">
+                            <img src="atividade ecolanovismo.jpg" alt="Atividade Kahoot Escola Nova"
+                                class="rounded-lg mb-3 border border-white/10 opacity-90"
+                                onerror="this.style.display='none'">
+                            <p><strong>Tendência Tradicional:</strong> Simulação de linha de produção corporificada na
+                                montagem centralizada e autoritária de barcos de papel guiada pela velocidade, fechada
+                                com uma paródia musical crítica.</p>
+                            <p><strong>Tendência Tecnicista:</strong> Esquete teatral reproduzindo a rotina mecânica de
+                                um *Fast-Food*, evidenciando o planejamento engessado e a negação da autoria/inovação do
+                                aluno.</p>
+                            <p><strong>Escola Nova:</strong> Quiz interativo no Kahoot detalhando a centralidade no
+                                aluno através do "aprender fazendo" (John Dewey). Conexão direta com a
+                                Computação nos
+                                **Espaços Maker** transdisciplinares.</p>
+                            <p><strong>Teorias Crítico-Reprodutivistas:</strong> Apresentação em formato de charges
+                                expondo a escola como reprodutora de desigualdades de classes.</p>
+                        </div>
+                        <div class="mt-3 text-neon-cyan text-xs flex items-center gap-1"><i
+                                data-lucide="mouse-pointer-click" class="w-3 h-3"></i> Clique para expandir</div>
+                    </div>
+                </div>
+
+                <!-- Event 4: Aula Online -->
+                <div
+                    class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group mb-12 reveal">
+                    <div class="hidden md:block w-5/12"></div>
+                    <div
+                        class="absolute left-[20px] md:left-1/2 transform -translate-x-1/2 w-8 h-8 rounded-full bg-dark-900 border-4 border-neon-emerald z-10 flex items-center justify-center shadow-[0_0_15px_rgba(16,185,129,0.6)]">
+                        <i data-lucide="monitor" class="w-3 h-3 text-neon-emerald"></i>
+                    </div>
+                    <div class="w-full ml-12 md:ml-0 md:w-5/12 glass-card p-6 rounded-xl relative cursor-pointer hover:scale-[1.02] transition-transform"
+                        onclick="toggleDetails('detalhe4')">
+                        <span class="text-xs font-mono text-neon-emerald bg-neon-emerald/10 px-2 py-1 rounded">Aula
+                            Remota
+                            (Intermediária)</span>
+                        <h3 class="text-xl font-bold mt-2 mb-2 text-white">Identidade e Estrutura da Docência</h3>
+                        <p class="text-sm text-gray-400">Transição emergencial para o ambiente virtual abordando o papel
+                            do professor e a etimologia da área.</p>
+
+                        <div id="detalhe4"
+                            class="hidden mt-4 pt-4 border-t border-white/10 text-sm text-gray-300 space-y-3">
+                            <img src="debate.png" alt="Respostas dos alunos sobre a pergunta 'Professor, quem é você?'"
+                                class="rounded-lg mb-3 border border-white/10 opacity-90"
+                                onerror="this.style.display='none'">
+                            <p><strong>Formato Online:</strong> Encontro síncrono realizado via Google Meet em
+                                decorrência de manutenção emergencial na infraestrutura da rede elétrica do prédio da
+                                universidade.</p>
+                            <p><strong>Dinâmica Coletiva:</strong> Debate reflexivo sob a provocação instigante
+                                <em>"Professor, quem é você?"</em>, sintetizando as percepções da turma em tempo real
+                                nos slides (mediador, facilitador, arquiteto cognitivo e transformador social).
+                            </p>
+                            <p><strong>Teoria de Base:</strong> Investigação da raiz etimológica do termo Didática (do
+                                grego <em>didasko</em> = ensinar com método) e a dissecação de seus elementos
+                                estruturantes: conteúdos, metodologias, contextos e avaliação.</p>
+                        </div>
+                        <div class="mt-3 text-neon-cyan text-xs flex items-center gap-1"><i
+                                data-lucide="mouse-pointer-click" class="w-3 h-3"></i> Clique para expandir</div>
+                    </div>
+                </div>
+
+                <!-- Event 5: Aula 8 -->
+                <div
+                    class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group mb-12 reveal">
+                    <div class="hidden md:block w-5/12"></div>
+                    <div
+                        class="absolute left-[20px] md:left-1/2 transform -translate-x-1/2 w-8 h-8 rounded-full bg-dark-900 border-4 border-neon-amber z-10 flex items-center justify-center shadow-[0_0_15px_rgba(245,158,11,0.6)]">
+                        <i data-lucide="user-check" class="w-3 h-3 text-neon-amber"></i>
+                    </div>
+                    <div class="w-full ml-12 md:ml-0 md:w-5/12 glass-card p-6 rounded-xl relative cursor-pointer hover:scale-[1.02] transition-transform"
+                        onclick="toggleDetails('detalhe5')">
+                        <span class="text-xs font-mono text-neon-amber bg-neon-amber/10 px-2 py-1 rounded">Aula 8
+                            (08/05)</span>
+                        <h3 class="text-xl font-bold mt-2 mb-2 text-white">Saberes Docentes: Profissão vs. Vocação</h3>
+                        <p class="text-sm text-gray-400">Análise crítica das dimensões da docência e o desafio de
+                            delimitar fronteiras conceituais.</p>
+
+                        <div id="detalhe5"
+                            class="hidden mt-4 pt-4 border-t border-white/10 text-sm text-gray-300 space-y-3">
+                            <img src="saberes.jpeg" alt="vocacional vs profissional"
+                                class="rounded-lg mb-3 border border-white/10 opacity-90"
+                                onerror="this.style.display='none'">
+                            <p><strong>Foco Teórico:</strong> Análise estruturada dos saberes docentes a partir de
+                                Freire, Shulman e Maurice Tardif, baseando-se nas leituras sobre "Identidade e formação
+                                docente" e "Docência: dimensões".</p>
+                            <p><strong>Mapeamento das 5 Palavras (Docere):</strong> Confronto entre a docência como
+                                <strong>Profissão</strong> (envolvendo competência técnica, metodologias, editais,
+                                coordenação institucional e perfil profissional) e como <strong>Vocação</strong>
+                                (atributos humanos como sensibilidade de escuta, carisma, paciência, criatividade e
+                                empatia).
+                            </p>
+                            <p><strong>Desafios Práticos:</strong> Divisão da turma em 3 frentes de trabalho para
+                                confecção de mapas mentais. O grupo do autor (Matheus) ficou responsável pelo eixo de
+                                <strong>Maurice Tardif</strong>. A atividade foi interrompida devido à complexidade da
+                                turma em desatar as barreiras exatas entre o vocacional e o profissional.
+                            </p>
+                        </div>
+                        <div class="mt-3 text-neon-cyan text-xs flex items-center gap-1"><i
+                                data-lucide="mouse-pointer-click" class="w-3 h-3"></i> Clique para expandir</div>
+                    </div>
+                </div>
+
+                <!-- Event 6: Aula 9 -->
+                <div
+                    class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group mb-12 reveal">
+                    <div class="hidden md:block w-5/12"></div>
+                    <div
+                        class="absolute left-[20px] md:left-1/2 transform -translate-x-1/2 w-8 h-8 rounded-full bg-dark-900 border-4 border-neon-pink z-10 flex items-center justify-center shadow-[0_0_15px_rgba(236,72,153,0.6)]">
+                        <i data-lucide="layers" class="w-3 h-3 text-neon-pink"></i>
+                    </div>
+                    <div class="w-full ml-12 md:ml-0 md:w-5/12 glass-card p-6 rounded-xl relative cursor-pointer hover:scale-[1.02] transition-transform"
+                        onclick="toggleDetails('detalhe6')">
+                        <span class="text-xs font-mono text-neon-pink bg-neon-pink/10 px-2 py-1 rounded">Aula 9
+                            (15/05)</span>
+                        <h3 class="text-xl font-bold mt-2 mb-2 text-white">Epistemologias e Consolidação dos Saberes
+                        </h3>
+                        <p class="text-sm text-gray-400">O fechamento e explicação dos mapas mentais das epistemologias
+                            da prática, competência e práxis.</p>
+
+                        <div id="detalhe6"
+                            class="hidden mt-4 pt-4 border-t border-white/10 text-sm text-gray-300 space-y-3">
+                            <img src="mapa.jpg" alt="saberes docentes tardif"
+                                class="rounded-lg mb-3 border border-white/10 opacity-90"
+                                onerror="this.style.display='none'">
+                            <p><strong>Maurice Tardif & Lee Shulman:</strong> Tardif defende a <em>epistemologia da
+                                    prática</em> (saberes plurais construídos no cotidiano do trabalho). Shulman traz a
+                                <em>epistemologia da competência</em> com o CPK (Conhecimento Pedagógico do Conteúdo),
+                                detalhando a transposição didática de uma linguagem técnica para o ensino.
+                            </p>
+                            <p><strong>Paulo Freire:</strong> Defesa da <em>epistemologia da práxis</em> (teoria e
+                                prática indissociáveis), ilustrada pela metáfora das camadas marcadas no tronco de uma
+                                árvore. Abordagem humanizadora, dialógica e de constante humildade pedagógica.</p>
+                            <p><strong>Interlocuções:</strong> Contribuições teóricas das categorias de Gauthier, a
+                                conexão do saber pedagógico ao científico de Selma Garrido Pimenta e os saberes
+                                afetivo-lúdicos contra o senso comum de Cristina D'Ávila.</p>
+                        </div>
+                        <div class="mt-3 text-neon-cyan text-xs flex items-center gap-1"><i
+                                data-lucide="mouse-pointer-click" class="w-3 h-3"></i> Clique para expandir</div>
+                    </div>
+                </div>
+
+                <!-- Event 7: Aula 10 -->
+                <div
+                    class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group mb-12 reveal">
+                    <div class="hidden md:block w-5/12"></div>
+                    <div
+                        class="absolute left-[20px] md:left-1/2 transform -translate-x-1/2 w-8 h-8 rounded-full bg-dark-900 border-4 border-neon-red z-10 flex items-center justify-center shadow-[0_0_15px_rgba(239,68,68,0.6)]">
+                        <i data-lucide="film" class="w-3 h-3 text-neon-red"></i>
+                    </div>
+                    <div class="w-full ml-12 md:ml-0 md:w-5/12 glass-card p-6 rounded-xl relative cursor-pointer hover:scale-[1.02] transition-transform"
+                        onclick="toggleDetails('detalhe7')">
+                        <span class="text-xs font-mono text-neon-red bg-neon-red/10 px-2 py-1 rounded">Aula 10
+                            (22/05)</span>
+                        <h3 class="text-xl font-bold mt-2 mb-2 text-white">Didática, Cinema e Dimensão Moral</h3>
+                        <p class="text-sm text-gray-400">Análise crítica de recortes cinematográficos e o direcionamento
+                            do planejamento contemporâneo.</p>
+
+                        <div id="detalhe7"
+                            class="hidden mt-4 pt-4 border-t border-white/10 text-sm text-gray-300 space-y-3">
+                            <p><strong>Sociedade dos Poetas Mortos:</strong> Debate sobre o <em>Carpe Diem</em>.
+                                Reflexão sobre a liberdade docente que demanda planejamento estruturado para não se
+                                fragmentar, e o cuidado para que a exposição pública não cause intimidação no estudante
+                                tímido.</p>
+                            <p><strong>Sorriso de Monalisa:</strong> Crítica feroz às metodologias mecanizadas que
+                                obrigam o professor a "seguir o script" e repetir apostilas padronizadas. Análise do
+                                contraponto libertador gerado pela aula prática de contemplação artística.</p>
+                            <p><strong>Trabalho Final:</strong> Definição das equipes e temas para regência de aula
+                                prática integrada ao padrão ENADE e à BNCC Computação. O meu grupo ficou
+                                responsável pela <strong>Didática Transdisciplinar (Marilza Suanno)</strong> agendada
+                                para 19/06.</p>
+                        </div>
+                        <div class="mt-3 text-neon-cyan text-xs flex items-center gap-1"><i
+                                data-lucide="mouse-pointer-click" class="w-3 h-3"></i> Clique para expandir</div>
+                    </div>
+                </div>
+
+                <!-- Event 8: Aula 11 -->
+                <div
+                    class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group mb-12 reveal">
+                    <div class="hidden md:block w-5/12"></div>
+                    <div
+                        class="absolute left-[20px] md:left-1/2 transform -translate-x-1/2 w-8 h-8 rounded-full bg-dark-900 border-4 border-neon-indigo z-10 flex items-center justify-center shadow-[0_0_15px_rgba(99,102,241,0.6)]">
+                        <i data-lucide="clipboard-list" class="w-3 h-3 text-neon-indigo"></i>
+                    </div>
+                    <div class="w-full ml-12 md:ml-0 md:w-5/12 glass-card p-6 rounded-xl relative cursor-pointer hover:scale-[1.02] transition-transform"
+                        onclick="toggleDetails('detalhe8')">
+                        <span class="text-xs font-mono text-neon-indigo bg-neon-indigo/10 px-2 py-1 rounded">Aula 11
+                            (29/05)</span>
+                        <h3 class="text-xl font-bold mt-2 mb-2 text-white">Planejamento Curricular e Modelagem de
+                            Didáticas</h3>
+                        <p class="text-sm text-gray-400">Estudo prático das esferas reguladoras, níveis de planejamento
+                            escolar e a estruturação da nossa aula transdisciplinar.</p>
+
+                        <div id="detalhe8"
+                            class="hidden mt-4 pt-4 border-t border-white/10 text-sm text-gray-300 space-y-3">
+                            <p><strong>Esferas e Níveis de Planejamento:</strong> Compreensão do macro ao micro sistema
+                                escolar. Mapeamos as esferas reguladoras:
+                                <br>• <em>Nacional:</em> BNCC Computação (MEC para as escolas).
+                                <br>• <em>Estadual:</em> Referencial Curricular Amazonense — RCA (SEDUC).
+                                <br>• <em>Municipal:</em> Proposta Curricular local (SEMED).
+                                <br>• <em>Sistema S:</em> Diretrizes nacionais integradas às demandas da indústria e
+                                comércio (SESI, SENAI, SENAC).
+                                <br>Dentro da realidade viva da escola, diferenciamos: o PPP (identidade da escola), o
+                                Planejamento Escolar (calendário de atividades), os Projetos Educativos (ações pontuais
+                                para demandas reais, como prevenção a drogas ou enchentes e alagamentos em Manaus), o
+                                Plano de Ensino (proposta para o ano todo) e o Plano de Aula (foco temático regional,
+                                com duração mínima de 1h, estruturado com início, meio e fim contendo objetivo,
+                                conteúdo, estratégia e avaliação fundamentados na BNCC).
+                            </p>
+
+                            <p><strong>Modelagem das Didáticas Contemporâneas:</strong> Análise das correntes para
+                                fundamentação teórica dos planos de aula:
+                                <br>• <em>Sensível (D'Ávila):</em> Observação do lúdico na Educação Infantil, focando na
+                                interação pessoal direta do professor, mediação pela arte e experiência estética.
+                                <br>• <em>Desenvolvimental (Puentes e Longarezi):</em> Foco no desenvolvimento humano e
+                                na teoria histórico-cultural (com forte base em Libâneo), estruturado a partir de
+                                atividades práticas e problemas (como trazer o artesanato regional para dentro da
+                                tecnologia).
+                                <br>• <em>Intercultural-Crítica e Decolonial (Candau):</em> Quebra da lógica
+                                racionalista técnico-instrumental (que ignora o contexto local). Propõe uma docência
+                                criativa e centrada na cultura local e produção real, sem se limitar a listas fixas de
+                                exercícios.
+                            </p>
+
+                            <p><strong>Nosso grupo ficou com a didática transdisciplinar:</strong> onde todas as áreas (arte, computação, matemática,
+                                engenharia) se interligam.
+                                <strong>divisão de trabalho do grupo ficou definida assim:</strong>
+                                <br>• <em>Mateus Araújo e Eduardo Dantas:</em> Pesquisa aprofundada e apresentação
+                                teórica do tema.
+                                <br>• <em>Eu (Matheus Viana) e Eduardo Magalhães:</em> Concepção, design e elaboração
+                                da atividade prática/gincana a ser executada em sala.
+                                <br>• <em>Lohan:</em> Escrita e preenchimento formal do documento do plano de aula (com
+                                revisão coletiva dos membros).
+                                <br><span class="text-xs text-gray-400 italic">(Nota: A aula subsequente do dia 05/06
+                                    foi Ponto Facultativo).</span>
+                            </p>
+                        </div>
+                        <div class="mt-3 text-neon-cyan text-xs flex items-center gap-1"><i
+                                data-lucide="mouse-pointer-click" class="w-3 h-3"></i> Clique para expandir</div>
+                    </div>
+                </div>
+
+                <!-- Event 9: Aula 12 -->
+                <div
+                    class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group mb-12 reveal">
+                    <div class="hidden md:block w-5/12"></div>
+                    <div
+                        class="absolute left-[20px] md:left-1/2 transform -translate-x-1/2 w-8 h-8 rounded-full bg-dark-900 border-4 border-neon-green z-10 flex items-center justify-center shadow-[0_0_15px_rgba(34,197,94,0.6)]">
+                        <i data-lucide="presentation" class="w-3 h-3 text-neon-green"></i>
+                    </div>
+                    <div class="w-full ml-12 md:ml-0 md:w-5/12 glass-card p-6 rounded-xl relative cursor-pointer hover:scale-[1.02] transition-transform"
+                        onclick="toggleDetails('detalhe9')">
+                        <span class="text-xs font-mono text-neon-green bg-neon-green/10 px-2 py-1 rounded">Aula 12
+                            (12/06)</span>
+                        <h3 class="text-xl font-bold mt-2 mb-2 text-white">Mostra Prática das Didáticas Contemporâneas
+                        </h3>
+                        <p class="text-sm text-gray-400">Execução das propostas das equipes aliando Pensamento
+                            Computacional, decolonialidade e saberes tradicionais.</p>
+
+                        <div id="detalhe9"
+                            class="hidden mt-4 pt-4 border-t border-white/10 text-sm text-gray-300 space-y-3">
+                            <img src="aula-19-06.jpg" alt="saberes docentes tardif"
+                                class="rounded-lg mb-3 border border-white/10 opacity-90"
+                                onerror="this.style.display='none'">
+                            <p><strong>Didática Sensível (Grupo Thadeu):</strong> Mediação do Pensamento Computacional
+                                (decomposição e loops) via analogias práticas (etapas para consertar um HD ou rotas de
+                                transporte) e gincana algorítmica corporal.</p>
+                            <p><strong>Didática Intercultural/Decolonial (Grupo Isaque e Valdinei):</strong>
+                                Tensionamento crítico do "giro decolonial" sobre a tecnologia, confrontando o smartphone
+                                com o milenar <em>Tipiti Baniwa</em>. Crítica ao termo eurocêntrico "interior" e
+                                restrição de dispositivos digitais para confecção manual de cartazes.</p>
+                            <p><strong>Didática Transdisciplinar (meu grupo):</strong> Condução de aula
+                                fundamentada em Morin e Suanno sob o tema <em>"Saberes Indígenas e Sustentabilidade no
+                                    Amazonas"</em>. Aplicação de gincana prática dividindo a sala por sorteio de etnias
+                                (Sateré-Mawé, Tikuna, Guarani, Tupi, Yanomami) para diagnosticar de que forma as visões
+                                cosmológicas e tradicionais operam como sistemas tecnológicos de preservação ambiental.
+                            </p>
+                        </div>
+                        <div class="mt-3 text-neon-cyan text-xs flex items-center gap-1"><i
+                                data-lucide="mouse-pointer-click" class="w-3 h-3"></i> Clique para expandir</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Conceitos Importantes (Grid of Cards) -->
+    <section id="conceitos" class="py-20 px-6 bg-dark-800/30 border-y border-white/5 relative">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-5xl font-heading font-bold mb-4">Bibliotecas Essenciais</h2>
+                <p class="text-gray-400 font-mono text-sm">// Teorias e frameworks carregados na minha matriz docente
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Concept 1 -->
+                <div class="glass-card p-6 rounded-xl reveal">
+                    <div
+                        class="w-12 h-12 rounded-lg bg-neon-blue/20 flex items-center justify-center mb-4 text-neon-blue">
+                        <i data-lucide="code" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2 font-heading">CPK / PCK (Shulman)</h3>
+                    <p class="text-sm text-gray-400">O *Conhecimento Pedagógico do Conteúdo*. Dominar a linguagem C++ é
+                        a base, mas o CPK é a arte de criar a analogia perfeita para que o estudante compreenda a
+                        abstração.</p>
+                </div>
+                <!-- Concept 2 -->
+                <div class="glass-card p-6 rounded-xl reveal delay-100">
+                    <div
+                        class="w-12 h-12 rounded-lg bg-neon-purple/20 flex items-center justify-center mb-4 text-neon-purple">
+                        <i data-lucide="git-merge" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2 font-heading">ZDP (Vygotsky)</h3>
+                    <p class="text-sm text-gray-400">A *Zona de Desenvolvimento Proximal*. Onde a verdadeira mediação
+                        acontece: empurrar o aluno do que ele compila sozinho para o que ele pode codar com mentoria.
+                    </p>
+                </div>
+                <!-- Concept 3 -->
+                <div class="glass-card p-6 rounded-xl reveal delay-200">
+                    <div
+                        class="w-12 h-12 rounded-lg bg-neon-cyan/20 flex items-center justify-center mb-4 text-neon-cyan">
+                        <i data-lucide="globe" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2 font-heading">Epistemologia da Práxis</h3>
+                    <p class="text-sm text-gray-400">Inspirado em Paulo Freire. A teoria sem a ação é verbo vazio; o
+                        código sem propósito social é técnica morta. É a união de codificar e transformar a realidade.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Didática & Computação -->
+    <section id="computacao" class="py-20 px-6 relative overflow-hidden">
+        <div
+            class="absolute right-0 top-0 w-1/3 h-full bg-gradient-to-l from-neon-blue/5 to-transparent z-0 pointer-events-none">
+        </div>
+
+        <div class="max-w-6xl mx-auto relative z-10">
+            <div class="flex flex-col md:flex-row items-center gap-12 reveal">
+                <div class="w-full md:w-1/2">
+                    <h2 class="text-3xl md:text-5xl font-heading font-bold mb-6 leading-tight">
+                        Compilando a <br>
+                        <span class="text-neon-blue">Licenciatura</span> em <span
+                            class="text-neon-purple">Computação</span>
+                    </h2>
+                    <p class="text-gray-300 mb-6 text-lg">
+                        A didática não é uma camada estilística (CSS) que adicionamos ao final do ensino tecnológico.
+                        Ela é a arquitetura (Backend) que sustenta a aprendizagem significativa.
+                    </p>
+                    <ul class="space-y-4 text-gray-400">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle" class="text-neon-cyan mt-1 w-5 h-5 flex-shrink-0"></i>
+                            <span><strong>Ensino de Lógica:</strong> Substituir a cópia mecânica de algoritmos pela
+                                resolução criativa de problemas reais da comunidade.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle" class="text-neon-cyan mt-1 w-5 h-5 flex-shrink-0"></i>
+                            <span><strong>Espaços Maker:</strong> Desmistificar os laboratórios de informática,
+                                integrando sucata eletrônica e robótica a projetos de História e Biologia.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle" class="text-neon-cyan mt-1 w-5 h-5 flex-shrink-0"></i>
+                            <span><strong>Tecnologia Decolonial:</strong> Reconhecer as sabedorias dos povos da Amazônia
+                                como tecnologias legítimas e complexas.</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="w-full md:w-1/2 p-8 glass-panel rounded-2xl relative">
+                    <div class="absolute -top-4 -left-4 bg-neon-purple text-white text-xs font-mono px-3 py-1 rounded">
+                        future_teacher.js</div>
+                    <pre class="text-sm font-mono text-gray-300 overflow-x-auto"><code><span class="text-neon-purple">import</span> { DidaticaSensivel } <span class="text-neon-purple">from</span> <span class="text-green-400">'./pedagogia'</span>;
+<span class="text-neon-purple">import</span> { Decolonialidade } <span class="text-neon-purple">from</span> <span class="text-green-400">'@amazonas/saberes'</span>;
+
+<span class="text-neon-blue">class</span> EducadorComputacao {
+  <span class="text-yellow-300">constructor</span>(cpk, empatia) {
+    <span class="text-neon-purple">this</span>.conhecimento_tecnico = cpk.tech;
+    <span class="text-neon-purple">this</span>.conhecimento_pedagogico = cpk.pedag;
+    <span class="text-neon-purple">this</span>.empatia = empatia;
+  }
+
+  <span class="text-yellow-300">mediarAula</span>(aluno, contextoLocal) {
+    <span class="text-neon-purple">if</span> (aluno.isPassivo()) {
+      <span class="text-neon-purple">return</span> <span class="text-neon-cyan">new</span> DidaticaSensivel().ativar(aluno);
+    }
+    <span class="text-neon-purple">return</span> Decolonialidade.integrar(
+      <span class="text-neon-purple">this</span>.conhecimento_tecnico, 
+      contextoLocal
+    );
+  }
+}</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galeria Visual Integrada -->
+    <section id="galeria" class="py-20 px-6 bg-dark-800/20 border-t border-white/5">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-5xl font-heading font-bold mb-4">Galeria de Memórias</h2>
+                <p class="text-gray-400 font-mono text-sm">Registros visuais da práxis pedagógica.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                <div class="rounded-xl overflow-hidden glass-card reveal">
+                    <img src="matafora.png" alt="Metáfora de Freire"
+                        class="w-full h-48 object-cover hover:scale-110 transition duration-500 cursor-pointer"
+                        onerror="this.src='https://via.placeholder.com/400x300?text=Registro+Visual'">
+                    <div class="p-4 border-t border-white/5">
+                        <p class="text-xs font-mono text-gray-400">Metaforização da Didática (Freire)</p>
+                    </div>
+                </div>
+                <div class="rounded-xl overflow-hidden glass-card reveal delay-100">
+                    <img src="debate.png" alt="Debate Professor"
+                        class="w-full h-48 object-cover hover:scale-110 transition duration-500 cursor-pointer"
+                        onerror="this.src='https://via.placeholder.com/400x300?text=Registro+Visual'">
+                    <div class="p-4 border-t border-white/5">
+                        <p class="text-xs font-mono text-gray-400">Concepções da Turma: O Mediador</p>
+                    </div>
+                </div>
+                <div class="rounded-xl overflow-hidden glass-card reveal delay-200">
+                    <img src="atividade ecolanovismo.jpg" alt="Escola Nova"
+                        class="w-full h-48 object-cover hover:scale-110 transition duration-500 cursor-pointer"
+                        onerror="this.src='https://via.placeholder.com/400x300?text=Registro+Visual'">
+                    <div class="p-4 border-t border-white/5">
+                        <p class="text-xs font-mono text-gray-400">Metodologias Ativas e Kahoot</p>
+                    </div>
+                </div>
+                <div class="rounded-xl overflow-hidden glass-card reveal">
+                    <img src="aula-12-06.jpg" alt="Aula Decolonial"
+                        class="w-full h-48 object-cover hover:scale-110 transition duration-500 cursor-pointer"
+                        onerror="this.src='https://via.placeholder.com/400x300?text=Registro+Visual'">
+                    <div class="p-4 border-t border-white/5">
+                        <p class="text-xs font-mono text-gray-400">Construindo Posts Analógicos Indígenas</p>
+                    </div>
+                </div>
+                <div class="rounded-xl overflow-hidden glass-card reveal delay-100">
+                    <img src="aula-19-06.jpg" alt="Seminário Transdisciplinar"
+                        class="w-full h-48 object-cover hover:scale-110 transition duration-500 cursor-pointer"
+                        onerror="this.src='https://via.placeholder.com/400x300?text=Registro+Visual'">
+                    <div class="p-4 border-t border-white/5">
+                        <p class="text-xs font-mono text-gray-400">Apresentação: Saberes em Rede</p>
+                    </div>
+                </div>
+                <div class="rounded-xl overflow-hidden glass-card reveal delay-200">
+                    <img src="mapa.jpg" alt="Mapa Mental Tardif"
+                        class="w-full h-48 object-cover hover:scale-110 transition duration-500 cursor-pointer"
+                        onerror="this.src='https://via.placeholder.com/400x300?text=Registro+Visual'">
+                    <div class="p-4 border-t border-white/5">
+                        <p class="text-xs font-mono text-gray-400">Saberes Docentes Plurais (Tardif)</p>
+                    </div>
+                </div>
+                <div class="rounded-xl overflow-hidden glass-card reveal delay-200">
+                    <img src="saberes.jpeg" alt="vocacional vs profissional"
+                        class="w-full h-48 object-cover hover:scale-110 transition duration-500 cursor-pointer"
+                        onerror="this.src='https://via.placeholder.com/400x300?text=Registro+Visual'">
+                    <div class="p-4 border-t border-white/5">
+                        <p class="text-xs font-mono text-gray-400">Saberes Docentes Plurais (Tardif)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Autoavaliação e Metas -->
+    <section id="autoavaliacao" class="py-20 px-6 border-t border-white/5">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-5xl font-heading font-bold mb-4">Metamorfose Docente</h2>
+                <p class="text-gray-400 font-mono text-sm">Dashboard de Autoavaliação e Evolução</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                <!-- Evolução -->
+                <div class="glass-panel p-8 rounded-2xl reveal border-t-4 border-neon-blue">
+                    <h3 class="text-2xl font-heading font-bold mb-4 flex items-center gap-2"><i
+                            data-lucide="trending-up" class="text-neon-blue"></i> A Desconstrução do Racionalismo</h3>
+                    <p class="text-gray-300">Minha maior barreira cognitiva foi superar a necessidade de "respostas
+                        exatas". Na programação, ou o código funciona ou não funciona. Aprendi que na Didática as
+                        teorias coexistem em tensão. Abandonei a visão do aluno como "HD vazio a ser formatado" em prol
+                        da mediação pedagógica.</p>
+                </div>
+
+                <!-- Competências -->
+                <div class="glass-panel p-8 rounded-2xl reveal border-t-4 border-neon-purple delay-100">
+                    <h3 class="text-2xl font-heading font-bold mb-4 flex items-center gap-2"><i data-lucide="award"
+                            class="text-neon-purple"></i> Status Atualizados</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between text-sm mb-1"><span>Escuta Ativa e Mediação</span> <span
+                                    class="text-neon-blue">90%</span></div>
+                            <div class="w-full bg-dark-900 rounded-full h-2">
+                                <div class="bg-neon-blue h-2 rounded-full" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1"><span>Visão Decolonial da Tecnologia</span>
+                                <span class="text-neon-purple">85%</span>
+                            </div>
+                            <div class="w-full bg-dark-900 rounded-full h-2">
+                                <div class="bg-neon-purple h-2 rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1"><span>Planejamento Intencional (BNCC)</span>
+                                <span class="text-neon-cyan">80%</span>
+                            </div>
+                            <div class="w-full bg-dark-900 rounded-full h-2">
+                                <div class="bg-neon-cyan h-2 rounded-full" style="width: 80%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conclusão -->
+    <section class="py-24 px-6 relative bg-gradient-to-b from-transparent to-dark-900/80 text-center">
+        <div class="max-w-4xl mx-auto reveal">
+            <i data-lucide="quote" class="w-12 h-12 mx-auto text-neon-purple/50 mb-6"></i>
+            <h2 class="text-3xl md:text-4xl font-heading font-bold mb-6 text-white">Não Voltaremos Para a Gaiola</h2>
+            <p class="text-lg md:text-xl text-gray-300 leading-relaxed font-light">
+                Descobri que a tecnologia mais sofisticada, complexa e transformadora que existe na face da Terra não
+                roda em silício, não usa IA e não depende de fibra óptica: <strong
+                    class="text-neon-cyan font-semibold">ela se chama relação professor-aluno.</strong>
+            </p>
+            <p class="text-lg md:text-xl text-gray-300 leading-relaxed font-light mt-4">
+                Não serei um instrutor de digitação. Serei um educador que utiliza o pensamento computacional como
+                ferramenta de leitura de mundo, ensinando os jovens da Amazônia a programar suas próprias realidades.
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 px-6 border-t border-white/10 text-center text-sm text-gray-500 font-mono">
+        <p>Desenvolvido por Matheus Viana</p>
+        <p class="mt-2 text-xs">Licenciatura em Computação • UEA • Didática I • 2026</p>
+    </footer>
+
+    <!-- Back to top button -->
+    <a href="#hero"
+        class="fixed bottom-8 right-8 w-12 h-12 rounded-full glass-panel flex items-center justify-center text-white hover:bg-neon-blue/20 transition opacity-0 invisible"
+        id="backToTop">
+        <i data-lucide="arrow-up"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const closeBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu() {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+            document.body.classList.toggle('overflow-hidden');
+        }
+
+        mobileBtn.addEventListener('click', toggleMenu);
+        closeBtn.addEventListener('click', toggleMenu);
+        mobileLinks.forEach(link => link.addEventListener('click', toggleMenu));
+
+        // Navbar blur and Back to Top visibility on scroll
+        const navbar = document.getElementById('navbar');
+        const backToTop = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-dark-900/80', 'border-b', 'border-white/10');
+                navbar.classList.remove('py-4');
+                navbar.classList.add('py-3');
+                backToTop.classList.remove('opacity-0', 'invisible');
+                backToTop.classList.add('opacity-100', 'visible');
+            } else {
+                navbar.classList.remove('bg-dark-900/80', 'border-b', 'border-white/10');
+                navbar.classList.add('py-4');
+                navbar.classList.remove('py-3');
+                backToTop.classList.add('opacity-0', 'invisible');
+                backToTop.classList.remove('opacity-100', 'visible');
+            }
+        });
+
+        // Expandable Cards in Timeline
+        function toggleDetails(id) {
+            const detailsElement = document.getElementById(id);
+            if (detailsElement.classList.contains('hidden')) {
+                detailsElement.classList.remove('hidden');
+                detailsElement.style.opacity = '0';
+                detailsElement.style.transform = 'translateY(-10px)';
+                setTimeout(() => {
+                    detailsElement.style.transition = 'all 0.3s ease';
+                    detailsElement.style.opacity = '1';
+                    detailsElement.style.transform = 'translateY(0)';
+                }, 10);
+            } else {
+                detailsElement.classList.add('hidden');
+            }
+        }
+
+        // Scroll Reveal Animation (Intersection Observer)
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach((elem) => {
+            observer.observe(elem);
+        });
+    </script>
+</body>
+
+</html>
